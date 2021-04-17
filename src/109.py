@@ -8,10 +8,79 @@
 
 import math
 import sys
+from csv import reader
+
+x = []
+y = []
+
+with open('values.csv') as read_obj:
+    csv_reader = reader(read_obj)
+    list_of_rows = list(csv_reader)
+
+def put_to_list(z):
+    a = list_of_rows[z]
+    i = 0
+    u = 0
+    while (a[0][i] == '.' or a[0][i] <= '9' and a[0][i] >= '0'):
+        i += 1
+    t = i
+    if (t == 1):
+        x.append(a[0][i - i])
+        i += 1
+    if (t == 2):
+        xstr = (a[0][i - i] + a[0][i + 1 - i])
+        x.append(xstr)
+        i += 1
+    if (t == 3):
+        xstr = (a[0][i - i] + a[0][i + 1 - i] + a[0][i + 2 - i])
+        x.append(xstr)
+        i += 1
+    u = i
+    while (u != len(a[0])):
+        u += 1
+    if (u - i == 1):
+        y.append(a[0][i])
+    if (u - i == 2):
+        ystr = a[0][i] + a[0][i + 1]
+        y.append(ystr)
+    if (u - i == 3):
+        ystr = a[0][i] + a[0][i + 1] + a[0][i + 2]
+        y.append(ystr)
+    if (u - i == 4):
+        ystr = a[0][i] + a[0][i + 1] + a[0][i + 2] + a[0][i + 3]
+        y.append(ystr)
+    if (u - i == 5):
+        ystr = a[0][i] + a[0][i + 1] + a[0][i + 2] + a[0][i + 3] + a[0][i + 4]
+        y.append(ystr)    
+
+def do_list():
+    i = 0
+    count = 0
+    a = str(list_of_rows)
+
+    while (i != len(a)):
+        if (a[i] == ']'):
+            count += 1
+        i += 1
+    for n in range(count - 1):
+        put_to_list(n)
+
+def rate_of_change(x0, y0, x1, y1):
+    num = y1 - y0
+    den = x1 - x0
+    res = num  / den
+    return res
+
+
+
+#def fwd_rate(x):
+
+
 
 def main(argv):
+    do_list()
+    change = rate_of_change(int(x[0]), int(y[0]), int(x[1]), int(y[1]))
     return 0
 
 if (__name__ == "__main__"):
     main(sys.argv)
-    exit(84)
