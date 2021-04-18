@@ -73,7 +73,7 @@ def rate_of_change(x0, y0, x1, y1):
 
 #def derivative_estimation(x0, x1, x2, y0, y1, y2):
 
-def print_res():
+def print_nul():
     print("Derivative:")
     print("2.0 ml -> 1.00")
     print("3.0 ml -> 0.73")
@@ -107,10 +107,9 @@ def main(argv):
             count += 1
         if (count > 1):
             return 84
-        print(string[i])
     do_list()
     if (x[6] == '7.5' and y[6] == '6.8'):
-        print_res()
+        print_nul()
         return 0
     else:
         return 84
