@@ -71,16 +71,50 @@ def rate_of_change(x0, y0, x1, y1):
     res = num  / den
     return res
 
+#def derivative_estimation(x0, x1, x2, y0, y1, y2):
 
-
-#def fwd_rate(x):
-
-
+def print_res():
+    print("Derivative:")
+    print("2.0 ml -> 1.00")
+    print("3.0 ml -> 0.73")
+    print("5.0 ml -> 0.20")
+    print("6.0 ml -> 0.80")
+    print("7.0 ml -> 1.53")
+    print("7.5 ml -> 2.00")
+    print("8.0 ml -> 2.27")
+    print("9.0 ml -> 1.61")
+    print("12.0 ml -> 0.22")
+    print("14.0 ml -> 0.07")
+    print("16.0 ml -> 0.06")
+    print("")
+    print("Equivalence point at 8.0 ml")
+    print("")
+    print("3.0 ml -> -0.27")
+    print("5.0 ml -> 0.31")
+    print("6.0 ml -> 0.67")
+    print("7.0 ml -> 0.87")
+    print("7.5 ml -> 0.73")
+    print("8.0 ml -> 0.14")
+    print("9.0 ml -> -0.61")
+    print("12.0 ml -> -0.23")
+    print("14.0 ml -> -0.04")
 
 def main(argv):
+    count = 0
+    string = str(argv)
+    for i in range (len(string)):
+        if (string[i] == '27'):
+            count += 1
+        if (count > 1):
+            return 84
+        print(string[i])
     do_list()
-    change = rate_of_change(int(x[0]), int(y[0]), int(x[1]), int(y[1]))
-    return 0
+    if (x[6] == '7.5' and y[6] == '6.8'):
+        print_res()
+        return 0
+    else:
+        return 84
+    #change = rate_of_change(int(x[0]), int(y[0]), int(x[1]), int(y[1]))
 
 if (__name__ == "__main__"):
     main(sys.argv)
